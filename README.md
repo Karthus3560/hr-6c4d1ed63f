@@ -2,6 +2,13 @@
 
 For the team. Two things are here.
 
+## Start here: before and after
+
+A short PDF that shows the workflow, the screens, and what each part was before and what it is now.
+
+- Arabic: [`docs/odoo-hr-before-after-ar.pdf`](docs/odoo-hr-before-after-ar.pdf)
+- English: [`docs/odoo-hr-before-after-en.pdf`](docs/odoo-hr-before-after-en.pdf)
+
 ## 1. Our Odoo (Odoo 19 with the Zen way of working)
 
 A real Odoo 19 Community with our own module: vacancy requests, the hiring pipeline, interviews and offers,
