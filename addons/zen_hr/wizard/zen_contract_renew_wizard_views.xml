@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zen_contract_renew_wizard_form" model="ir.ui.view">
+        <field name="name">zen.hr.contract.renew.wizard.form</field>
+        <field name="model">zen.hr.contract.renew.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group string="New Contract">
+                        <field name="employee_id" readonly="1"/>
+                        <field name="job_title"/>
+                        <field name="contract_type_id" options="{'no_create': True}"/>
+                        <field name="limited" widget="radio" options="{'horizontal': true}"/>
+                        <field name="date_start"/>
+                        <field name="date_end" invisible="limited == 'unlimited'" required="limited == 'limited'"/>
+                    </group>
+                    <group string="Salary">
+                        <field name="currency_id" invisible="1"/>
+                        <field name="current_end"/>
+                        <field name="current_wage"/>
+                        <field name="new_wage"/>
+                        <div colspan="2" class="text-muted">
+                            Leave the new basic salary empty to keep the current one. A change is not applied at once:
+                            it creates a Salary Adjustment request (Direct Manager, Finance, CEO).
+                        </div>
+                    </group>
+                </group>
+                <group>
+                    <field name="notes" placeholder="Notes for the record..."/>
+                </group>
+                <footer>
+                    <button name="action_renew" type="object" string="Renew Contract" class="btn-primary"/>
+                    <button special="cancel" string="Discard" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

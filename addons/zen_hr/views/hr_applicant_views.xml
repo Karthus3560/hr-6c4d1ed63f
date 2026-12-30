@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_applicant_form_zen" model="ir.ui.view">
+        <field name="name">hr.applicant.form.zen</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='archive_applicant']" position="before">
+                <field name="zen_stage_code" invisible="1"/>
+                <field name="zen_offer_state" invisible="1"/>
+                <button name="action_zen_next" type="object" string="Shortlist" class="btn-primary"
+                        invisible="not active or zen_stage_code != 'applied'"/>
+                <button name="action_zen_schedule_interview" type="object" string="Schedule Interview" class="btn-primary"
+                        invisible="not active or zen_stage_code != 'shortlisted'"/>
+                <button name="action_zen_schedule_interview" type="object" string="Add Interview"
+                        invisible="not active or zen_stage_code != 'interview_scheduled'"/>
+                <button name="action_zen_next" type="object" string="Select" class="btn-primary"
+                        invisible="not active or zen_stage_code != 'interview_completed'"/>
+                <button name="action_zen_make_offer" type="object" string="Make Offer" class="btn-primary"
+                        groups="hr_recruitment.group_hr_recruitment_user"
+                        invisible="not active or zen_stage_code != 'selected' or zen_offer_state in ('pending', 'accepted')"/>
+                <button name="action_zen_hire" type="object" string="Hire" class="btn-primary"
+                        groups="hr.group_hr_user"
+                        invisible="not active or zen_stage_code != 'selected' or zen_offer_state != 'accepted'"/>
+            </xpath>
+            <xpath expr="//field[@name='date_closed']" position="after">
+                <field name="zen_avg_score" invisible="not zen_avg_score"/>
+                <field name="zen_offer_state" widget="badge" invisible="zen_offer_state == 'none'"
+                       decoration-success="zen_offer_state == 'accepted'" decoration-warning="zen_offer_state == 'pending'"
+                       decoration-danger="zen_offer_state == 'declined'"/>
+                <field name="zen_internal_employee_id" invisible="not zen_internal_employee_id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Interviews" name="zen_interviews">
+                    <field name="zen_interview_ids" readonly="1">
+                        <list>
+                            <field name="interviewer_id" widget="many2one_avatar_user"/>
+                            <field name="date"/>
+                            <field name="mode"/>
+                            <field name="location"/>
+                            <field name="score"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'scheduled'" decoration-muted="state == 'cancelled'"/>
+                            <button name="get_formview_action" type="object" string="Open / Feedback" class="btn-link"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Offers" name="zen_offers" groups="hr_recruitment.group_hr_recruitment_user">
+                    <field name="zen_offer_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="basic"/>
+                            <field name="housing"/>
+                            <field name="transport"/>
+                            <field name="total"/>
+                            <field name="start_date"/>
+                            <field name="state" widget="badge" decoration-success="state == 'accepted'" decoration-warning="state == 'pending'"
+                                   decoration-danger="state == 'declined'" decoration-muted="state == 'withdrawn'"/>
+                            <button name="action_accept" type="object" string="Accepted" class="btn-link" invisible="state != 'pending'"/>
+                            <button name="action_decline" type="object" string="Declined" class="btn-link" invisible="state != 'pending'"/>
+                            <button name="action_withdraw" type="object" string="Withdraw" class="btn-link" invisible="state not in ('pending', 'accepted')"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

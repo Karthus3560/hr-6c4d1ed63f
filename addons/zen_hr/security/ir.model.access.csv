@@ -1,0 +1,20 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_zen_interview_interviewer,zen.hr.interview interviewer,model_zen_hr_interview,hr_recruitment.group_hr_recruitment_interviewer,1,1,0,0
+access_zen_interview_user,zen.hr.interview officer,model_zen_hr_interview,hr_recruitment.group_hr_recruitment_user,1,1,1,1
+access_zen_offer_user,zen.hr.offer officer,model_zen_hr_offer,hr_recruitment.group_hr_recruitment_user,1,1,1,1
+access_zen_vacancy_employee,zen.hr.vacancy.request employee,model_zen_hr_vacancy_request,base.group_user,1,1,1,0
+access_zen_vacancy_user,zen.hr.vacancy.request officer,model_zen_hr_vacancy_request,hr_recruitment.group_hr_recruitment_user,1,1,1,1
+access_zen_reject_wizard,zen.hr.reject.wizard,model_zen_hr_reject_wizard,base.group_user,1,1,1,1
+access_zen_family_hr,zen.hr.employee.family hr,model_zen_hr_employee_family,hr.group_hr_user,1,1,1,1
+access_zen_document_hr,zen.hr.employee.document hr,model_zen_hr_employee_document,hr.group_hr_user,1,1,1,1
+access_zen_asset_hr,zen.hr.employee.asset hr,model_zen_hr_employee_asset,hr.group_hr_user,1,1,1,1
+access_zen_adjustment_user,zen.hr.salary.adjustment employee,model_zen_hr_salary_adjustment,base.group_user,1,1,0,0
+access_zen_adjustment_hr,zen.hr.salary.adjustment hr admin,model_zen_hr_salary_adjustment,hr.group_hr_manager,1,1,1,1
+access_zen_renew_wizard,zen.hr.contract.renew.wizard,model_zen_hr_contract_renew_wizard,hr.group_hr_user,1,1,1,1
+access_zen_onb_template_hr,zen.hr.onboarding.template hr,model_zen_hr_onboarding_template,hr.group_hr_user,1,1,1,1
+access_zen_onb_template_task_hr,zen.hr.onboarding.template.task hr,model_zen_hr_onboarding_template_task,hr.group_hr_user,1,1,1,1
+access_zen_onb_user,zen.hr.onboarding employee,model_zen_hr_onboarding,base.group_user,1,0,0,0
+access_zen_onb_hr,zen.hr.onboarding hr,model_zen_hr_onboarding,hr.group_hr_user,1,1,1,1
+access_zen_onb_task_user,zen.hr.onboarding.task employee,model_zen_hr_onboarding_task,base.group_user,1,1,0,0
+access_zen_onb_task_hr,zen.hr.onboarding.task hr,model_zen_hr_onboarding_task,hr.group_hr_user,1,1,1,1
+access_zen_onb_start_wizard,zen.hr.onboarding.start.wizard,model_zen_hr_onboarding_start_wizard,hr.group_hr_user,1,1,1,1

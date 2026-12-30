@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Templates -->
+    <record id="zen_onboarding_template_form" model="ir.ui.view">
+        <field name="name">zen.hr.onboarding.template.form</field>
+        <field name="model">zen.hr.onboarding.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Standard Onboarding"/></h1></div>
+                    <group>
+                        <group string="When">
+                            <field name="category" widget="radio" options="{'horizontal': true}"/>
+                            <field name="is_default" invisible="category != 'onboarding'"/>
+                            <field name="timing"/>
+                            <field name="days_before" invisible="timing != 'before'"/>
+                        </group>
+                        <group string="Arrival" invisible="category != 'onboarding'">
+                            <field name="arrival_time" placeholder="09:00"/>
+                            <field name="place" placeholder="e.g. Head Office, reception"/>
+                            <field name="contact_employee_id" widget="many2one_avatar_employee"/>
+                        </group>
+                    </group>
+                    <group><field name="welcome_message" placeholder="Shown at the top of the employee's checklist."/></group>
+                    <notebook>
+                        <page string="Tasks" name="tasks">
+                            <field name="task_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="type"/>
+                                    <field name="assignee" string="Assigned To"/>
+                                    <field name="days_allowed"/>
+                                    <field name="description" optional="show"/>
+                                    <field name="file_name" column_invisible="True"/>
+                                    <field name="file" filename="file_name" widget="binary" optional="show"/>
+                                </list>
+                            </field>
+                            <div class="text-muted" invisible="category != 'offboarding'">
+                                An offboarding template only takes custom, upload and asset tasks.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="zen_onboarding_template_list" model="ir.ui.view">
+        <field name="name">zen.hr.onboarding.template.list</field>
+        <field name="model">zen.hr.onboarding.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category" widget="badge"/>
+                <field name="timing"/>
+                <field name="days_before"/>
+                <field name="is_default"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_zen_onboarding_template" model="ir.actions.act_window">
+        <field name="name">Checklist Templates</field>
+        <field name="res_model">zen.hr.onboarding.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Tasks -->
+    <record id="zen_onboarding_task_form" model="ir.ui.view">
+        <field name="name">zen.hr.onboarding.task.form</field>
+        <field name="model">zen.hr.onboarding.task</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_done" type="object" string="Mark as Done" class="btn-primary" invisible="not can_do"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'done'" groups="hr.group_hr_user"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="can_do" invisible="1"/>
+                    <field name="category" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="employee_id" widget="many2one_avatar_employee"/>
+                            <field name="type" readonly="1"/>
+                            <field name="assignee" string="Assigned To" readonly="1"/>
+                            <field name="deadline" readonly="1" decoration-danger="is_late"/>
+                            <field name="is_late" invisible="1"/>
+                        </group>
+                        <group invisible="state != 'done'">
+                            <field name="done_by" widget="many2one_avatar_user"/>
+                            <field name="done_date"/>
+                        </group>
+                    </group>
+                    <group string="Instructions" invisible="not description and not file">
+                        <field name="description" nolabel="1" colspan="2" readonly="1"/>
+                        <field name="file_name" invisible="1"/>
+                        <field name="file" filename="file_name" readonly="1" invisible="not file"/>
+                    </group>
+                    <group string="Your Answer" invisible="type in ('custom', 'download') or (type == 'asset' and category == 'offboarding')">
+                        <group invisible="type != 'profile'">
+                            <field name="in_birthday" readonly="state == 'done'"/>
+                            <field name="in_phone" readonly="state == 'done'"/>
+                            <field name="in_emergency_contact" readonly="state == 'done'"/>
+                            <field name="in_emergency_phone" readonly="state == 'done'"/>
+                        </group>
+                        <group invisible="type != 'upload'">
+                            <field name="in_file_name" invisible="1"/>
+                            <field name="in_file" filename="in_file_name" readonly="state == 'done'"/>
+                        </group>
+                        <group invisible="type != 'bank'">
+                            <field name="in_acc_number" readonly="state == 'done'"/>
+                        </group>
+                        <group invisible="type != 'family'">
+                            <field name="in_name" readonly="state == 'done'"/>
+                            <field name="in_relation" readonly="state == 'done'"/>
+                        </group>
+                        <group invisible="type != 'asset'">
+                            <field name="in_name" string="Asset" readonly="state == 'done'"/>
+                            <field name="in_serial" readonly="state == 'done'"/>
+                        </group>
+                    </group>
+                    <div class="text-muted" invisible="not (type == 'asset' and category == 'offboarding')">
+                        Marking this done sets every asset still with the employee as returned today.
+                    </div>
+                    <group><field name="note" placeholder="Optional note..." readonly="state == 'done'"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Checklists -->
+    <record id="zen_onboarding_form" model="ir.ui.view">
+        <field name="name">zen.hr.onboarding.form</field>
+        <field name="model">zen.hr.onboarding</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_send_now" type="object" string="Send Now" class="btn-primary" invisible="state != 'scheduled'" groups="hr.group_hr_user"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('scheduled', 'in_progress')" groups="hr.group_hr_user"
+                            confirm="Cancel this checklist?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="state != 'scheduled'">
+                        Scheduled: the tasks are sent to the employee on <field name="send_date" nolabel="1" class="d-inline fw-bold"/>.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                        <h3 class="text-muted"><field name="countdown"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" widget="many2one_avatar_employee" readonly="1"/>
+                            <field name="template_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="category" invisible="1"/>
+                            <field name="date" readonly="state in ('done', 'cancelled')"/>
+                            <field name="progress" widget="progressbar"/>
+                        </group>
+                        <group string="Arrival" invisible="category != 'onboarding'">
+                            <field name="arrival_time"/>
+                            <field name="place"/>
+                            <field name="contact_employee_id" widget="many2one_avatar_employee" options="{'no_open': True}"/>
+                        </group>
+                    </group>
+                    <group invisible="not welcome_message"><field name="welcome_message" nolabel="1" colspan="2" readonly="1"/></group>
+                    <notebook>
+                        <page string="Tasks" name="tasks">
+                            <field name="task_ids" readonly="1">
+                                <list decoration-success="state == 'done'" decoration-danger="is_late">
+                                    <field name="sequence" column_invisible="True"/>
+                                    <field name="name"/>
+                                    <field name="type"/>
+                                    <field name="assignee" string="Assigned To"/>
+                                    <field name="deadline"/>
+                                    <field name="is_late" column_invisible="True"/>
+                                    <field name="done_by" optional="show"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'todo'"/>
+                                    <button name="get_formview_action" type="object" string="Open" class="btn-link"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="zen_onboarding_list" model="ir.ui.view">
+        <field name="name">zen.hr.onboarding.list</field>
+        <field name="model">zen.hr.onboarding</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="category" widget="badge"/>
+                <field name="template_id"/>
+                <field name="date"/>
+                <field name="send_date" optional="show"/>
+                <field name="progress" widget="progressbar"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'in_progress'"
+                       decoration-warning="state == 'scheduled'" decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+    <record id="zen_onboarding_search" model="ir.ui.view">
+        <field name="name">zen.hr.onboarding.search</field>
+        <field name="model">zen.hr.onboarding</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <filter name="onboarding" string="Onboarding" domain="[('category', '=', 'onboarding')]"/>
+                <filter name="offboarding" string="Offboarding" domain="[('category', '=', 'offboarding')]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('scheduled', 'in_progress'))]"/>
+                <filter name="done" string="Completed" domain="[('state', '=', 'done')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_zen_onboarding_all" model="ir.actions.act_window">
+        <field name="name">Checklists</field>
+        <field name="res_model">zen.hr.onboarding</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_zen_onboarding" model="ir.actions.act_window">
+        <field name="name">Onboarding</field>
+        <field name="res_model">zen.hr.onboarding</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('category', '=', 'onboarding')]</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No onboarding in progress</p>
+            <p>A checklist starts when an applicant is hired, or from the employee with "Start Onboarding".</p>
+        </field>
+    </record>
+    <record id="action_zen_offboarding" model="ir.actions.act_window">
+        <field name="name">Offboarding</field>
+        <field name="res_model">zen.hr.onboarding</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('category', '=', 'offboarding')]</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No offboarding in progress</p>
+            <p>Start one from the employee with "Start Offboarding".</p>
+        </field>
+    </record>
+    <record id="action_zen_my_onboarding" model="ir.actions.act_window">
+        <field name="name">My Checklist</field>
+        <field name="res_model">zen.hr.onboarding</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid), ('state', '!=', 'scheduled')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">You have no checklist</p>
+        </field>
+    </record>
+    <record id="action_zen_my_tasks" model="ir.actions.act_window">
+        <field name="name">Checklist Tasks To Do</field>
+        <field name="res_model">zen.hr.onboarding.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'todo'), ('onboarding_id.state', '=', 'in_progress')]</field>
+    </record>
+    <record id="zen_onboarding_task_list" model="ir.ui.view">
+        <field name="name">zen.hr.onboarding.task.list</field>
+        <field name="model">zen.hr.onboarding.task</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-danger="is_late">
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="assignee" string="Assigned To"/>
+                <field name="deadline"/>
+                <field name="is_late" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-warning="state == 'todo'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Start wizard -->
+    <record id="zen_onboarding_start_wizard_form" model="ir.ui.view">
+        <field name="name">zen.hr.onboarding.start.wizard.form</field>
+        <field name="model">zen.hr.onboarding.start.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="employee_id" readonly="1"/>
+                    <field name="category" invisible="1"/>
+                    <field name="template_id" options="{'no_create': True}"/>
+                    <field name="date"/>
+                </group>
+                <footer>
+                    <button name="action_start" type="object" string="Start" class="btn-primary"/>
+                    <button special="cancel" string="Discard" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- On the employee -->
+    <record id="hr_employee_form_zen_onboarding" model="ir.ui.view">
+        <field name="name">hr.employee.form.zen.onboarding</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="zen_hr.hr_employee_form_zen"/>
+        <field name="arch" type="xml">
+            <button name="action_zen_renew_contract" position="before">
+                <button name="action_zen_start_onboarding" type="object" string="Start Onboarding"
+                        invisible="zen_status == 'terminated' or not id or zen_onboarding_count"/>
+            </button>
+            <button name="action_zen_terminate" position="after">
+                <button name="action_zen_start_offboarding" type="object" string="Start Offboarding"
+                        invisible="zen_status != 'active' or not id"/>
+            </button>
+            <div name="button_box" position="inside">
+                <button name="action_zen_open_onboardings" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                        groups="hr.group_hr_user" invisible="not zen_onboarding_count">
+                    <field name="zen_onboarding_count" widget="statinfo" string="Checklists"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

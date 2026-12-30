@@ -1,0 +1,86 @@
+/* Performance Evaluation + Disciplinary Actions. Logical properties only (works in RTL). */
+
+/* Pill tabs rendered as links */
+a.pill { display: inline-flex; align-items: center; color: var(--ink-2); text-decoration: none; }
+a.pill.on { color: #f9fafa; }
+.pill.perf-beta { opacity: .45; cursor: not-allowed; display: inline-flex; align-items: center; gap: 6px; }
+.pill.perf-beta small { font-size: 10px; font-weight: 700; padding-inline: 6px; border-radius: 10px; background: var(--grey-bg); color: var(--grey); }
+
+.perf-intro { margin-block: 0 12px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.perf-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin-block: 0 12px; padding-inline: 4px; }
+.perf-meta b { color: var(--ink); font-weight: 600; }
+.perf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 12px 4px; }
+.perf-actions .grow { flex: 1; }
+.classic-head .chip + .btn, .classic-head .chip + .btn + .btn { margin-inline-start: 4px; }
+.perf-stage-note { font-size: 12px; margin-block: -6px 10px; padding-inline: 4px; }
+.perf-gap { margin-block-start: 12px; }
+
+/* Employee header + score tile */
+.perf-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.perf-head .emp-card { margin: 0; }
+.perf-head .grow { flex: 1; }
+.perf-score { min-inline-size: 170px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.perf-score small { color: var(--muted); font-size: 12px; }
+.perf-score b { font-size: 28px; font-weight: 700; line-height: 1.1; }
+#view > .glass + .glass, #view > .glass + .classic { margin-block-start: 16px; }
+
+/* Cycle picker */
+.perf-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 0 14px; font-size: 13px; color: var(--muted); }
+.perf-picker .fchip { color: var(--ink-2); font-weight: 600; }
+.perf-picker .fchip.on { background: var(--ink-2); color: #fff; border-color: transparent; }
+
+/* Tables */
+.perf-krs { white-space: pre-line; font-size: 12px; color: var(--muted); }
+.perf-todo { font-size: 12px; color: var(--amber); font-weight: 600; }
+.perf-ul { margin: 0; padding-inline-start: 18px; font-size: 13px; }
+.perf-ul li { margin-block: 2px; }
+.perf-log { display: flex; flex-direction: column; gap: 6px; font-size: 13px; max-block-size: 260px; overflow: auto; }
+.perf-log small { color: var(--muted); display: inline-block; min-inline-size: 150px; }
+
+/* OKR editor */
+.perf-obj-row { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 4px; margin-block-end: 10px; background: #fbfcfe; }
+.perf-obj-head { display: flex; align-items: center; justify-content: space-between; margin-block-end: 6px; }
+.perf-obj-head .btn { height: 30px; padding-inline: 8px; }
+.form .calc b.perf-bad { color: var(--red); }
+.perf-select { block-size: 40px; border-radius: 32px; border: .8px solid #a6a6a6; padding-inline: 12px; background: #fff; font-size: 13px; max-inline-size: 220px; }
+
+/* Rating forms */
+.perf-rate-row { display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(170px, 1fr) minmax(170px, 1fr); gap: 12px; align-items: start; padding-block: 10px; border-block-end: 1px solid #eef0f3; }
+.perf-rate-row > div:first-child b { display: block; font-size: 14px; }
+.perf-rate-row > div:first-child small { color: var(--muted); font-size: 12px; }
+.perf-rate-row .field { margin: 0; }
+#perfSelfForm .perf-rate-row { grid-template-columns: minmax(200px, 1.4fr) minmax(200px, 1fr); }
+
+/* Modal form grids and checkboxes */
+.perf-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.perf-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.perf-checks { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-block: 4px; }
+.perf-check { display: inline-flex !important; align-items: center; gap: 6px; font-weight: 500 !important; font-size: 13px; cursor: pointer; }
+.perf-check input { inline-size: auto !important; block-size: auto !important; }
+.perf-kpis-sm .kpi { background: #f7f9fc; }
+.perf-kpis-sm .kpi b { font-size: 18px; }
+
+/* Reports: distribution bars */
+.perf-dist { display: flex; flex-direction: column; gap: 10px; }
+.perf-bar-row { display: grid; grid-template-columns: 170px 1fr 30px; align-items: center; gap: 10px; font-size: 13px; }
+.perf-bar { block-size: 12px; background: #e9edf3; border-radius: 6px; overflow: hidden; }
+.perf-bar > i { display: block; block-size: 100%; background: var(--teal); border-radius: 6px; }
+.perf-bar-row b { text-align: end; }
+.two-col > .classic { margin: 0; }
+
+/* Disciplinary */
+.disc-tools { flex-wrap: wrap; }
+.disc-tools .searchwrap input { block-size: 36px; border-radius: 32px; border: 1px solid var(--line); background: #fff; padding-inline: 34px 14px; inline-size: 240px; outline: none; font-size: 13px; }
+.disc-pp { font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.disc-filters { padding: 10px 12px; background: #f7f9fc; border-radius: 12px; }
+.disc-filters input[type=date] { border: 0; background: none; font-size: 12px; font-weight: 600; outline: none; }
+
+@media (max-width: 900px) {
+  .perf-rate-row, #perfSelfForm .perf-rate-row, .perf-grid3, .perf-grid4 { grid-template-columns: 1fr; }
+  .perf-bar-row { grid-template-columns: 120px 1fr 30px; }
+}
+@media print {
+  .perf-actions, .pills { display: none; }
+}
+.two-col + .classic, .kpis + .two-col { margin-block-start: 16px; }
+.disc-page table.dt td:nth-child(3), .disc-page table.dt td:nth-child(7) { white-space: nowrap; }

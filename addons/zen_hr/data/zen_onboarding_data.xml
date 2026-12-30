@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cron_onboarding_send" model="ir.cron">
+            <field name="name">HR Workflow: send due checklists</field>
+            <field name="model_id" ref="model_zen_hr_onboarding"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_send_due()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+
+        <record id="template_onboarding_standard" model="zen.hr.onboarding.template">
+            <field name="name">Standard Onboarding</field>
+            <field name="category">onboarding</field>
+            <field name="is_default" eval="True"/>
+            <field name="timing">before</field>
+            <field name="days_before">3</field>
+            <field name="arrival_time">09:00</field>
+            <field name="place">Head Office, reception</field>
+            <field name="welcome_message">Welcome to the team. Please complete the tasks below before your first day.</field>
+            <field name="task_ids" eval="[
+                (0, 0, {'sequence': 1, 'name': 'Complete your profile', 'type': 'profile', 'assignee': 'employee', 'days_allowed': 3}),
+                (0, 0, {'sequence': 2, 'name': 'Upload a copy of your ID or passport', 'type': 'upload', 'assignee': 'employee', 'days_allowed': 3}),
+                (0, 0, {'sequence': 3, 'name': 'Add your bank account', 'type': 'bank', 'assignee': 'employee', 'days_allowed': 5}),
+                (0, 0, {'sequence': 4, 'name': 'Add a family member / emergency contact', 'type': 'family', 'assignee': 'employee', 'days_allowed': 5}),
+                (0, 0, {'sequence': 5, 'name': 'Read the employee handbook', 'type': 'download', 'assignee': 'employee', 'days_allowed': 7, 'description': 'Read the handbook and mark this task as done.'}),
+                (0, 0, {'sequence': 6, 'name': 'Give the laptop and access card', 'type': 'asset', 'assignee': 'hr', 'days_allowed': 3}),
+                (0, 0, {'sequence': 7, 'name': 'Introduce the new colleague to the team', 'type': 'custom', 'assignee': 'manager', 'days_allowed': 4}),
+            ]"/>
+        </record>
+        <record id="template_offboarding_standard" model="zen.hr.onboarding.template">
+            <field name="name">Standard Offboarding</field>
+            <field name="category">offboarding</field>
+            <field name="timing">before</field>
+            <field name="days_before">7</field>
+            <field name="task_ids" eval="[
+                (0, 0, {'sequence': 1, 'name': 'Hand over your work', 'type': 'custom', 'assignee': 'employee', 'days_allowed': 5}),
+                (0, 0, {'sequence': 2, 'name': 'Upload the signed clearance form', 'type': 'upload', 'assignee': 'employee', 'days_allowed': 6}),
+                (0, 0, {'sequence': 3, 'name': 'Collect company assets', 'type': 'asset', 'assignee': 'hr', 'days_allowed': 7}),
+            ]"/>
+        </record>
+    </data>
+</odoo>

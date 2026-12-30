@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zen_vacancy_request_form" model="ir.ui.view">
+        <field name="name">zen.hr.vacancy.request.form</field>
+        <field name="model">zen.hr.vacancy.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit for Approval" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not can_approve"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="not can_approve"/>
+                    <button name="action_draft" type="object" string="Back to Draft" invisible="state != 'rejected'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,manager,hr,approved"/>
+                </header>
+                <sheet>
+                    <field name="can_approve" invisible="1"/>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="state != 'rejected'"/>
+                    <widget name="web_ribbon" title="Approved" invisible="state != 'approved'"/>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'rejected'">
+                        <strong>Rejected: </strong><field name="reject_reason" nolabel="1" class="d-inline"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Position">
+                            <field name="job_title" placeholder="e.g. Staff Nurse" readonly="state != 'draft'"/>
+                            <field name="department_id" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                            <field name="no_of_positions" readonly="state != 'draft'"/>
+                            <field name="hiring_manager_id" widget="many2one_avatar_user" readonly="state != 'draft'"/>
+                            <field name="job_id" invisible="not job_id"/>
+                        </group>
+                        <group string="Request">
+                            <field name="employee_id" widget="many2one_avatar_employee" readonly="state != 'draft'"/>
+                            <field name="manager_user_id" widget="many2one_avatar_user"/>
+                            <field name="reason" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <label for="salary_min" string="Salary Range"/>
+                            <div class="o_row">
+                                <field name="salary_min" readonly="state != 'draft'"/> <span>to</span>
+                                <field name="salary_max" readonly="state != 'draft'"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Justification">
+                        <field name="justification" nolabel="1" colspan="2" readonly="state != 'draft'"
+                               placeholder="Why is this position needed?"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="zen_vacancy_request_list" model="ir.ui.view">
+        <field name="name">zen.hr.vacancy.request.list</field>
+        <field name="model">zen.hr.vacancy.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="job_title"/>
+                <field name="department_id"/>
+                <field name="no_of_positions"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="manager_user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="reason" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"
+                       decoration-warning="state in ('manager', 'hr')" decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zen_vacancy_request_search" model="ir.ui.view">
+        <field name="name">zen.hr.vacancy.request.search</field>
+        <field name="model">zen.hr.vacancy.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="job_title"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="to_approve" string="Waiting for Approval" domain="[('state', 'in', ('manager', 'hr'))]"/>
+                <filter name="my" string="My Requests" domain="[('employee_id.user_id', '=', uid)]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zen_vacancy_request" model="ir.actions.act_window">
+        <field name="name">Vacancy Requests</field>
+        <field name="res_model">zen.hr.vacancy.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Request a new position</p>
+            <p>A manager asks for a position here. The direct manager approves, then HR. Approval opens the job position.</p>
+        </field>
+    </record>
+</odoo>

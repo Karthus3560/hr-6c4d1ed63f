@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zen_salary_adjustment_form" model="ir.ui.view">
+        <field name="name">zen.hr.salary.adjustment.form</field>
+        <field name="model">zen.hr.salary.adjustment</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not can_approve"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="not can_approve"/>
+                    <field name="state" widget="statusbar" statusbar_visible="manager,finance,ceo,approved"/>
+                </header>
+                <sheet>
+                    <field name="can_approve" invisible="1"/>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="state != 'rejected'"/>
+                    <widget name="web_ribbon" title="Approved" invisible="state != 'approved'"/>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'rejected'">
+                        <strong>Rejected: </strong><field name="reject_reason" nolabel="1" class="d-inline"/>
+                        The contract keeps the current salary.
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="1" widget="many2one_avatar_employee"/>
+                            <field name="manager_user_id" widget="many2one_avatar_user"/>
+                            <field name="effective_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="old_wage"/>
+                            <field name="new_wage" readonly="1" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <group><field name="reason" readonly="1"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="zen_salary_adjustment_list" model="ir.ui.view">
+        <field name="name">zen.hr.salary.adjustment.list</field>
+        <field name="model">zen.hr.salary.adjustment</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="old_wage"/>
+                <field name="new_wage"/>
+                <field name="effective_date"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"
+                       decoration-warning="state in ('manager', 'finance', 'ceo')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="zen_salary_adjustment_search" model="ir.ui.view">
+        <field name="name">zen.hr.salary.adjustment.search</field>
+        <field name="model">zen.hr.salary.adjustment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <filter name="waiting" string="Waiting for Approval" domain="[('state', 'in', ('manager', 'finance', 'ceo'))]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zen_salary_adjustment" model="ir.actions.act_window">
+        <field name="name">Salary Adjustments</field>
+        <field name="res_model">zen.hr.salary.adjustment</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No salary adjustments</p>
+            <p>A request is created when a contract is renewed with a new basic salary.
+               It is approved by the Direct Manager, then Finance, then the CEO.</p>
+        </field>
+    </record>
+</odoo>

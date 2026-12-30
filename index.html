@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR workflow prototype (Odoo HR layout, ZenHR content)</title>
+<link rel="icon" href="img/app-recruitment.svg">
+<link rel="stylesheet" href="lib/fontawesome/css/font-awesome.css">
+<link rel="stylesheet" href="lib/odoo_ui_icons/style.css">
+<link rel="stylesheet" href="css/odoo.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<div id="toasts"></div>
+<!-- Classic scripts sharing globals, so the prototype opens by double-click (file://) with no server. -->
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/recruitment.js"></script>
+<script src="js/employees.js"></script>
+<script src="js/contracts.js"></script>
+<script>boot();</script>
+</body>
+</html>

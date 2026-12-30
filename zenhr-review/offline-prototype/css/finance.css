@@ -1,0 +1,48 @@
+/* Finance module styles (cost centers, provisions, timesheets, GOSI, Muqeem, in-advance batches).
+   Logical properties only, so Arabic / RTL mirrors correctly. */
+
+/* Links between the finance pages */
+.fin-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-block-end: 14px; }
+.fin-nav a { display: inline-flex; align-items: center; block-size: 34px; padding-inline: 14px; border-radius: 32px; border: .8px solid #e2e5e8; background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.fin-nav a.on { background: var(--ink-2); border-color: transparent; color: #fff; }
+
+/* Branch / status pills */
+.fin-branches { display: flex; gap: 8px; flex-wrap: wrap; margin-block-end: 12px; }
+.fin-branches .pill { display: inline-flex; align-items: center; gap: 8px; block-size: 34px; padding-block: 0; padding-inline: 14px; font-size: 13px; color: var(--ink-2); }
+.fin-branches .pill.on { color: #fff; }
+.fin-branches .flag { inline-size: 18px; block-size: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0, 0, 0, .08); }
+.fin-st { margin-block-end: 0; }
+
+/* Toolbars, intro, links */
+.fin-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-block-end: 14px; }
+.fin-toolbar .grow { flex: 1; }
+.fin-select { block-size: 38px; border: 1px solid #dfe3ea; border-radius: 10px; padding-inline: 10px; background: #fff; }
+.fin-intro { margin-block: 0 12px; font-size: 13px; }
+.fin-links { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
+.fin-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.fin-sim { align-items: flex-start; }
+.fin-mb { margin-block-end: 12px; }
+.fin-kpis .kpi { border: 1px solid #eef0f3; }
+.fin-kpis .kpi b { font-size: 18px; }
+
+/* Numbers and totals */
+.fin-num { display: block; text-align: end; white-space: nowrap; }
+td.fin-num, th.fin-num { text-align: end; }
+.dt tfoot .fin-foot td { padding: 12px; border-block-start: 2px solid #e2e5e8; background: #f7f9fc; font-size: 13px; }
+.schedule .fin-sub td { font-weight: 700; border-block-start: 1.5px solid #dfe3ea; }
+.fin-over { color: var(--amber); font-weight: 600; }
+.fin-under { color: var(--red); font-weight: 600; }
+
+/* Cost center split cell and allocation editor */
+.fin-split { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.fin-alloc-head, .fin-alloc-row { display: grid; grid-template-columns: 1fr 110px 18px; gap: 8px; align-items: center; }
+.fin-alloc-head { font-size: 12px; color: var(--muted); margin-block-end: 4px; }
+.fin-alloc-row { margin-block-end: 8px; }
+.fin-alloc-row select, .fin-alloc-row input { block-size: 38px; inline-size: 100%; }
+.fin-ok { color: var(--green); }
+.fin-bad { color: var(--red); }
+
+/* Settings: salary component flags */
+.fin-checks { display: flex; flex-direction: column; gap: 10px; margin-block-end: 6px; }
+
+.fin-noaccess .fin-row { margin-block-start: 8px; }

@@ -1,0 +1,8 @@
+reference/
+odoo-dev.conf
+odoo-data/
+installer/
+.claude/
+video/
+__pycache__/
+*.pyc

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZenHR (offline demo)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/people.css" />
+  <link rel="stylesheet" href="css/payroll.css" />
+  <link rel="stylesheet" href="css/time.css" />
+  <link rel="stylesheet" href="css/documents.css" />
+  <link rel="stylesheet" href="css/performance.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/recruitment.css" />
+  <link rel="stylesheet" href="css/org.css" />
+  <link rel="stylesheet" href="css/finance.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+  <link rel="stylesheet" href="css/setup.css" />
+  <link rel="stylesheet" href="css/mobile.css" />
+</head>
+<body>
+  <nav class="rail" id="rail"></nav>
+  <div class="main">
+    <div class="topbar" id="topbar"></div>
+    <div id="view"></div>
+  </div>
+  <div id="layer"></div>
+  <div class="demo-bar" id="demoBar"></div>
+
+  <!-- Order matters: core first, then modules. All files are local; nothing loads from the internet. -->
+  <script src="js/i18n.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/requests.js"></script>
+  <script src="js/approvals.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/people.js"></script>
+  <script src="js/payroll.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/documents.js"></script>
+  <script src="js/performance.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/recruitment.js"></script>
+  <script src="js/org.js"></script>
+  <script src="js/finance.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/setup.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

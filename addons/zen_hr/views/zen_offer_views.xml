@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="zen_offer_form" model="ir.ui.view">
+        <field name="name">zen.hr.offer.form</field>
+        <field name="model">zen.hr.offer</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_accept" type="object" string="Mark Accepted" class="btn-primary" invisible="state != 'pending' or not id"/>
+                    <button name="action_decline" type="object" string="Mark Declined" invisible="state != 'pending' or not id"/>
+                    <button name="action_withdraw" type="object" string="Withdraw" invisible="state not in ('pending', 'accepted') or not id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,accepted"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not range_warning">
+                        <field name="range_warning" nolabel="1"/>
+                    </div>
+                    <div class="oe_title" invisible="not id"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Offer">
+                            <field name="applicant_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="job_id"/>
+                            <field name="start_date" readonly="state != 'pending'"/>
+                            <field name="notes" readonly="state != 'pending'"/>
+                        </group>
+                        <group string="Monthly Salary">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="basic" readonly="state != 'pending'"/>
+                            <field name="housing" readonly="state != 'pending'"/>
+                            <field name="transport" readonly="state != 'pending'"/>
+                            <field name="total" class="fw-bold"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="zen_offer_list" model="ir.ui.view">
+        <field name="name">zen.hr.offer.list</field>
+        <field name="model">zen.hr.offer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="basic" optional="show"/>
+                <field name="housing" optional="hide"/>
+                <field name="transport" optional="hide"/>
+                <field name="total"/>
+                <field name="start_date"/>
+                <field name="state" widget="badge" decoration-success="state == 'accepted'" decoration-warning="state == 'pending'"
+                       decoration-danger="state == 'declined'" decoration-muted="state == 'withdrawn'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_zen_offer" model="ir.actions.act_window">
+        <field name="name">Offers</field>
+        <field name="res_model">zen.hr.offer</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No offers yet</p>
+            <p>An offer is made from a selected application: basic salary, housing and transportation allowances, and a start date.</p>
+        </field>
+    </record>
+</odoo>

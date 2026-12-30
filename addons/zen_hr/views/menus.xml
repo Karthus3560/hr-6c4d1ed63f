@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inside Recruitment, in the order of the workflow. -->
+    <menuitem id="menu_zen_vacancy_request" name="Vacancy Requests" parent="hr_recruitment.menu_hr_recruitment_root"
+              action="action_zen_vacancy_request" sequence="1"/>
+    <menuitem id="menu_zen_interview" name="Interviews" parent="hr_recruitment.menu_hr_recruitment_root"
+              action="action_zen_interview" sequence="3"/>
+    <menuitem id="menu_zen_offer" name="Offers" parent="hr_recruitment.menu_hr_recruitment_root"
+              action="action_zen_offer" sequence="4" groups="hr_recruitment.group_hr_recruitment_user"/>
+
+    <!-- For every employee: apply internally, and ask for a position. -->
+    <menuitem id="menu_zen_board_root" name="Job Board" sequence="212" groups="base.group_user"
+              web_icon="hr_recruitment,static/description/icon.png"/>
+    <menuitem id="menu_zen_board_jobs" name="Open Positions" parent="menu_zen_board_root" action="action_zen_job_board" sequence="1"/>
+    <menuitem id="menu_zen_board_requests" name="My Vacancy Requests" parent="menu_zen_board_root" action="action_zen_vacancy_request" sequence="2"/>
+    <!-- Inside Employees. -->
+    <menuitem id="menu_zen_contracts" name="Contracts" parent="hr.menu_hr_root" sequence="6" groups="hr.group_hr_manager,zen_hr.group_zen_finance_approver,zen_hr.group_zen_ceo_approver"/>
+    <menuitem id="menu_zen_employee_pending" name="Pending Employees" parent="menu_zen_contracts" action="action_zen_employee_pending" sequence="1" groups="hr.group_hr_manager"/>
+    <menuitem id="menu_zen_contract_expiring" name="Ending in 60 Days" parent="menu_zen_contracts" action="action_zen_contract_expiring" sequence="2" groups="hr.group_hr_manager"/>
+    <menuitem id="menu_zen_salary_adjustment" name="Salary Adjustments" parent="menu_zen_contracts" action="action_zen_salary_adjustment" sequence="3"/>
+    <menuitem id="menu_zen_board_adjustments" name="Salary Approvals" parent="menu_zen_board_root" action="action_zen_salary_adjustment" sequence="3"/>
+    <menuitem id="menu_zen_onboarding_root" name="Onboarding" parent="hr.menu_hr_root" sequence="7" groups="hr.group_hr_user"/>
+    <menuitem id="menu_zen_onboarding" name="Onboarding" parent="menu_zen_onboarding_root" action="action_zen_onboarding" sequence="1"/>
+    <menuitem id="menu_zen_offboarding" name="Offboarding" parent="menu_zen_onboarding_root" action="action_zen_offboarding" sequence="2"/>
+    <menuitem id="menu_zen_onboarding_tasks" name="Tasks To Do" parent="menu_zen_onboarding_root" action="action_zen_my_tasks" sequence="3"/>
+    <menuitem id="menu_zen_onboarding_templates" name="Templates" parent="menu_zen_onboarding_root" action="action_zen_onboarding_template" sequence="9"/>
+    <menuitem id="menu_zen_board_my_onboarding" name="My Checklist" parent="menu_zen_board_root" action="action_zen_my_onboarding" sequence="0"/>
+    <menuitem id="menu_zen_board_my_tasks" name="My Tasks" parent="menu_zen_board_root" action="action_zen_my_tasks" sequence="0"/>
+</odoo>

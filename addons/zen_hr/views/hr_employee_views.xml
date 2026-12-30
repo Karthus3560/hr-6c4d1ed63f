@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_form_zen" model="ir.ui.view">
+        <field name="name">hr.employee.form.zen</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='version_id']" position="before">
+                <button name="action_zen_activate_now" type="object" string="Activate Now" class="btn-primary"
+                        invisible="zen_status != 'pending' or not id"
+                        confirm="The contract will start today and the employee becomes active at once."/>
+                <button name="action_zen_renew_contract" type="object" string="Renew Contract"
+                        invisible="zen_status != 'active' or not id"/>
+                <button name="action_zen_cancel_hire" type="object" string="Cancel Hire"
+                        invisible="zen_status != 'pending' or not id"
+                        confirm="Cancel this hire? The employee is archived and will not join."/>
+                <button name="action_zen_terminate" type="object" string="Terminate"
+                        invisible="zen_status != 'active' or not id"/>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <div class="alert alert-info" role="alert" groups="hr.group_hr_user" invisible="zen_status != 'pending'">
+                    Pending employee: the first working day is still ahead. Activate now, or cancel the hire.
+                </div>
+                <div class="alert alert-warning" role="alert" groups="hr.group_hr_user"
+                     invisible="zen_status != 'active' or zen_days_to_contract_end &gt; 60">
+                    The contract ends in <field name="zen_days_to_contract_end" nolabel="1" class="d-inline fw-bold"/> day(s).
+                    Renew it or terminate the employee.
+                </div>
+                <group groups="hr.group_hr_user">
+                    <group>
+                        <field name="zen_employee_no" placeholder="Filled in automatically"/>
+                    </group>
+                    <group>
+                        <field name="zen_status" widget="badge" decoration-warning="zen_status == 'pending'"
+                               decoration-success="zen_status == 'active'" decoration-danger="zen_status == 'terminated'"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//div[@name='wage']" position="after">
+                <field name="zen_housing"/>
+                <field name="zen_transport"/>
+                <field name="zen_total" class="fw-bold"/>
+                <button name="action_zen_open_adjustments" type="object" string="Salary Adjustments" class="btn-link p-0" colspan="2" invisible="not id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="zen_family" string="Family" groups="hr.group_hr_user">
+                    <field name="zen_family_ids">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="relation"/>
+                            <field name="birthdate"/>
+                            <field name="phone"/>
+                            <field name="emergency_contact"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="zen_documents" string="Documents" groups="hr.group_hr_user">
+                    <field name="zen_document_ids">
+                        <list editable="bottom" decoration-danger="state == 'expired'" decoration-warning="state == 'expiring'">
+                            <field name="name" placeholder="e.g. Passport, Residence permit, Licence"/>
+                            <field name="number"/>
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                            <field name="attachment_name" column_invisible="True"/>
+                            <field name="attachment" filename="attachment_name" widget="binary"/>
+                            <field name="state" widget="badge" decoration-danger="state == 'expired'" decoration-warning="state == 'expiring'" decoration-success="state == 'valid'"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="zen_assets" string="Assets" groups="hr.group_hr_user">
+                    <field name="zen_asset_ids">
+                        <list editable="bottom" decoration-muted="state == 'returned'">
+                            <field name="name" placeholder="e.g. Laptop, Access card"/>
+                            <field name="serial"/>
+                            <field name="given_date"/>
+                            <field name="returned_date"/>
+                            <field name="state" widget="badge" decoration-info="state == 'with'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_zen_employee_pending" model="ir.actions.act_window">
+        <field name="name">Pending Employees</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('contract_date_start', '&gt;', context_today().strftime('%Y-%m-%d'))]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No pending employees</p>
+            <p>People who were hired but whose first working day is still ahead.</p>
+        </field>
+    </record>
+    <record id="action_zen_contract_expiring" model="ir.actions.act_window">
+        <field name="name">Contracts Ending in 60 Days</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('contract_date_end', '&gt;=', context_today().strftime('%Y-%m-%d')), ('contract_date_end', '&lt;=', (context_today() + relativedelta(days=60)).strftime('%Y-%m-%d'))]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No contract ends in the next 60 days</p>
+        </field>
+    </record>
+</odoo>

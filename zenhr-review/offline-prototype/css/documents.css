@@ -1,0 +1,44 @@
+/* documents module styles (logical properties so Arabic / RTL mirrors correctly) */
+.doc .kpis { margin-block: 4px 12px; }
+.doc .kpi { border: 1px solid var(--line); }
+.doc .kpi.doc-bad b { color: var(--red); }
+.doc .kpi.doc-warn b { color: var(--amber); }
+.doc-pills { margin-block-end: 12px; }
+.doc-pills .pill { height: 34px; padding-block: 4px; font-size: 13px; }
+.doc-sub { display: block; font-size: 11px; font-weight: 400; margin-block-start: 2px; }
+.doc-first { margin-block-start: 4px; }
+.doc-mb { margin-block: 0 10px; }
+.doc-mt { margin-block-start: 14px; }
+.doc-sm { height: 32px; padding: 4px 12px; font-size: 12px; }
+.doc-meta { display: flex; align-items: center; gap: 10px; margin-block-end: 12px; }
+.doc-meta .grow { flex: 1; }
+.doc-paper { margin-block-start: 4px; }
+.doc-paper p { margin-block: 0 12px; }
+.doc-paper[dir=rtl] { font-family: Tahoma, "Segoe UI", Arial, sans-serif; text-align: start; }
+.doc-head { display: flex; justify-content: space-between; align-items: center; border-block-end: 2px solid var(--teal); padding-block-end: 10px; margin-block-end: 18px; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+.doc-head b { font-size: 16px; color: var(--teal-dark); }
+.doc-head span { font-size: 12px; color: var(--muted); }
+.doc-title { text-align: center; font-size: 17px; margin-block: 0 16px; }
+.doc-sign { margin-block-start: 28px; display: flex; flex-direction: column; gap: 2px; }
+.doc-sign span { font-weight: 700; }
+.doc-sign small { color: var(--muted); font-size: 12px; }
+.form textarea.doc-body { height: 170px; }
+.info code { background: #fff; border-radius: 6px; padding: 1px 5px; font-size: 11px; margin-inline-end: 2px; display: inline-block; margin-block: 2px; }
+/* Print only the letter when a letter drawer is open. */
+@media print {
+  body:has(#printArea .letter-paper) #view { display: none !important; }
+  .drawer:has(#printArea .letter-paper) > header, .drawer:has(#printArea .letter-paper) > footer, .drawer:has(#printArea .letter-paper) .doc-meta, .drawer:has(#printArea .letter-paper) .box { display: none !important; }
+  .drawer:has(#printArea .letter-paper) { position: static; inset: auto; width: auto; max-width: none; }
+  .drawer:has(#printArea .letter-paper) .body { overflow: visible; }
+  #printArea .letter-paper { border: 0; }
+}
+/* "Requires approval" checkbox in the letter template editor */
+.doc-check { display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer; }
+.doc-check input { width: 18px; height: 18px; flex: none; accent-color: var(--teal); }
+/* Expense claim lines (request form owned by requests.js; styles live here) */
+.exp-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; padding: 12px 14px 4px; margin-block-end: 10px; border: 1px solid var(--line); border-radius: 14px; background: #fafcff; }
+.exp-line .field { margin-block-end: 8px; }
+.exp-line > [data-exp-rate] { grid-column: span 1; }
+.exp-line input[type=file] { height: auto; padding-block: 6px; font-size: 12px; }
+.exp-line .exp-del { grid-column: 1 / -1; justify-self: end; height: 30px; font-size: 12px; margin-block-end: 6px; }
+.exp-line:only-child .exp-del { display: none; }

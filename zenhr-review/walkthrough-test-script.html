@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZenHR – Walkthrough Test Script</title>
+<style>
+  :root { --ink:#172033; --muted:#5f6f7d; --line:#dde3ea; --teal:#008483; --red:#b8423a; --amber:#a2650a; --bg:#f6f8fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 14.5px; line-height: 1.5; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .scene { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 12px; margin: 14px 0; break-inside: avoid; }
+  .scene h2 { font-size: 17px; margin: 0 0 2px; display: flex; gap: 10px; align-items: center; }
+  .scene h2 .n { background: var(--teal); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: inline-grid; place-items: center; font-size: 13px; flex: 0 0 26px; }
+  .who { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  ol { margin: 6px 0 8px; padding-inline-start: 22px; } li { margin: 3px 0; }
+  .look { background: #f1f8f8; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; margin: 6px 0; }
+  .risk { background: #fde4e4; color: #8f2a20; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; margin: 6px 0; }
+  .result { display: flex; gap: 18px; align-items: center; font-size: 13px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
+  .box { display: inline-block; width: 15px; height: 15px; border: 1.5px solid #8a97ad; border-radius: 3px; vertical-align: -3px; margin-inline-end: 4px; }
+  .line { flex: 1; border-bottom: 1px solid #c9d1dc; height: 16px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); font-size: 13.5px; }
+  th, td { text-align: start; padding: 8px 10px; border-bottom: 1px solid #eef1f5; }
+  th { background: #f1f4f8; }
+  @media print { body { background: #fff; } .scene { border-color: #bbb; } }
+</style>
+</head>
+<body><main>
+<h1>ZenHR – Walkthrough Test Script</h1>
+<p class="sub">Use with the offline demo (<b>offline-prototype/index.html</b>). Each scene takes 3–8 minutes. Tick Pass/Fail and write notes as you go. Print this page for the meeting.</p>
+
+<table>
+<tr><th>Before you start</th></tr>
+<tr><td>1. Double-click <b>offline-prototype/index.html</b> (Chrome or Edge). 2. Click <b>Reset</b> in the bottom bar so everyone starts from the same sample data. 3. Use <b>Switch user</b> in the bottom bar to change role. 4. <b>+1 day</b> moves the demo clock forward. 5. The <b>العربية</b> button switches the language.</td></tr>
+</table>
+<p class="sub" style="margin-top:10px">Users: <b>Mohammad Magdy</b> (Super Admin, top manager) · <b>Salim Al Harbi</b> (HR admin) · <b>Bahgat Medhat</b> (Finance) · <b>Abdel Galeel Gamal</b> and <b>Ruba El Sayed</b> (employees; Ruba manages a small team).</p>
+
+<section class="scene"><h2><span class="n">1</span>Employee asks for annual leave</h2><p class="who">Abdel → Mohammad</p>
+<ol><li>As <b>Abdel</b>: Dashboard → <i>Request a Leave</i>. Try a date in the past (blocked), then pick 3 working days next month.</li>
+<li>Note the days are counted automatically (Friday/Saturday not counted) and the approver is shown.</li>
+<li>Switch to <b>Mohammad</b> → Approvals &amp; Requests → open the request → Approve.</li>
+<li>Switch back to Abdel: the balance dropped and a notification arrived (bell).</li></ol>
+<div class="look">Look for: is it obvious to an employee where their request is and who it's waiting on?</div>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">2</span>Loan with three approvers</h2><p class="who">Mohammad → Bahgat (Finance) → Mohammad</p>
+<ol><li>As <b>Abdel</b>, try a 3,000 EGP Employee Loan: ZenHR's limit message appears (20,000–90,000).</li>
+<li>As <b>Mohammad</b>, approve Abdel's existing loan → it moves to <b>Bahgat</b>. Approve as Bahgat → the repayment schedule is created.</li>
+<li>Open the loan as Abdel: 6 instalments, all Unpaid. (They are marked Paid when payroll is sent — scene 4.)</li></ol>
+<div class="look">Look for: chains depend on department/role, not on the amount. A 90,000 loan gets the same approvers as 20,000.</div>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">3</span>Reject, withdraw, cancel</h2><p class="who">Mohammad, Abdel</p>
+<ol><li>As <b>Mohammad</b>, reject any request and leave the reason empty: it's accepted.</li>
+<li>As <b>Abdel</b>, create an HR letter request, then <i>Withdraw</i> it while pending.</li>
+<li>Approve a leave, then as the employee use <i>Request to Cancel</i>: a second approval round starts; when approved, the days return.</li>
+<li>Press <b>+1 day</b> twice with a leave waiting: the manager is skipped automatically after 1 day and the request needs an override.</li></ol>
+<div class="risk">Risk: employees can be rejected with no explanation (optional reason in ZenHR).</div>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">4</span>Monthly payroll</h2><p class="who">Salim (HR) → Bahgat (Finance) → Mohammad → Salim</p>
+<ol><li>As <b>Salim</b>: Payroll → review <i>Pre-Payroll Checks</i> (missing information, warnings, critical) → <i>View Validations</i>.</li>
+<li><i>Calculate</i> → a draft batch is created → <i>Submit for approval</i>.</li>
+<li>Approve as <b>Bahgat</b>, then as <b>Mohammad</b> (Approvals inbox).</li>
+<li>As Salim: <i>Send to employees</i>. Download the bank file.</li>
+<li>As <b>Abdel</b>: Payroll → My Salaries → open the payslip (loan instalment and deductions shown).</li></ol>
+<div class="look">Look for: can finance see every deduction and why? Note: Iraqi payroll rules exist in ZenHR's settings, but the demo data is Egypt-first.</div>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">5</span>Hiring a new employee (onboarding)</h2><p class="who">Salim → the new hire</p>
+<ol><li>As <b>Salim</b>: Employees → <i>Add New Employee</i> → fill the details and pick the onboarding template.</li>
+<li>Switch to the new hire (they appear in Switch user) → the welcome page with tasks and progress.</li>
+<li>Complete two tasks; check the progress in Salim's Onboarding list.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">6</span>Termination and offboarding</h2><p class="who">Salim</p>
+<ol><li>As <b>Salim</b>: open an employee → <i>Terminate Employee</i>. See the pending-items check (open loan, assets, requests).</li>
+<li>Step 2: final settlement (days worked, leave encashment, loan balance).</li>
+<li>Start offboarding and tick the checklist.</li></ol>
+<div class="risk">Risk: termination has no approval step in ZenHR. One HR admin can do it alone. The offboarding task types are basic (no built-in asset return or exit interview).</div>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">7</span>Attendance</h2><p class="who">Abdel, Salim</p>
+<ol><li>As <b>Abdel</b>: Dashboard → Clock-In, later Clock-Out. Time Management → My Attendance.</li>
+<li>As <b>Salim</b>: Attendance Sheet → see late and absent days and their automatic deductions; excuse one.</li>
+<li>A day with a missing clock-out → request a missing punch → approve it → the day is fixed.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">8</span>HR letters</h2><p class="who">Mohammad, Salim, Ruba</p>
+<ol><li>Approve Ruba's salary certificate request (Mohammad, then Salim as Approvals Officer).</li>
+<li>As <b>Salim</b>: Documents → Manage HR Letters → issue it from the queue (preview first).</li>
+<li>As <b>Ruba</b>: Documents → My HR Letters → open (Seen) → Confirm receipt. Print it.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">9</span>Performance cycle</h2><p class="who">Salim, Ruba (manager), Feryal's evaluation</p>
+<ol><li>As <b>Salim</b>: Performance → the 2026 cycle and its stages.</li>
+<li>As <b>Ruba</b>: My Team → rate Feryal's objectives and general factors → submit.</li>
+<li>As <b>Salim</b>: audit results (adjust with a reason), move to Follow Up. Check Reports.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">10</span>Disciplinary action</h2><p class="who">Salim</p>
+<ol><li>Employees → Disciplinary Actions → <i>Add</i> for someone with a previous warning on the same rule: the system picks the next penalty step.</li>
+<li>Approve it; check it appears as a deduction in the next payroll calculation.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">11</span>Changing the rules (settings)</h2><p class="who">Mohammad or Salim</p>
+<ol><li>System Preferences → Approvals → edit the Time Off template: add HR Admin as a second step.</li>
+<li>Submit a new leave as an employee: it now goes to two approvers.</li>
+<li>Leave and loan policies: change a limit and see the form enforce it. Users &amp; roles: note the "migrating to new permissions page" banner.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">12</span>Privacy check</h2><p class="who">Abdel</p>
+<ol><li>As an <b>employee</b>, try to open Payroll, another employee's profile, and System Preferences.</li>
+<li>Expected: only your own salary and profile; settings refused.</li></ol>
+<div class="risk">Online ZenHR: the screens hide data correctly, but approvers' browsers receive the requester's national ID, passport, religion and more. See the security checklist, finding 1.</div>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">13</span>Recruitment to first day</h2><p class="who">Salim, a manager, the new hire</p>
+<ol><li>Employees → Recruitment: job openings per branch (an approved Vacancy request becomes an opening).</li>
+<li>Applicants board: move a candidate Applied → Shortlisted → Interview Scheduled; add interview feedback (1–5).</li>
+<li>Offers: accept → <i>Hire</i> → the Add New Employee wizard opens pre-filled → onboarding starts.</li>
+<li>As an employee: Internal Job Board → apply; see only your own application status.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">14</span>Organisation tools</h2><p class="who">Salim</p>
+<ol><li>Org Chart & Directory: the whole group across Egypt, KSA and Iraq; no salaries shown.</li>
+<li>Mass Actions: give Sales a 5% raise → one salary-adjustment approval per person (check the Approvals inbox).</li>
+<li>Pending Employees: activate or cancel a new hire. Tasks: create a task for a manager.</li>
+<li>Dashboard "+" → Command Centers: build a dashboard from widgets.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">15</span>Finance extras</h2><p class="who">Bahgat or Salim</p>
+<ol><li>Payroll → Cost Centers: allocations must total 100%; cost report per cost center in each currency.</li>
+<li>Monthly Provisions: end-of-service (KSA) and leave liability; post the month and download the journal.</li>
+<li>Timesheets: hours vs schedule, project summary. Reports: social insurance, tax, liabilities per branch.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">16</span>Saudi government pages (KSA branch)</h2><p class="who">Salim, branch switched to KSA</p>
+<ol><li>GOSI Management: Saudis vs non-Saudis, ZenHR salary vs GOSI salary, sync / update / terminate (simulated here; live in ZenHR).</li>
+<li>Muqeem Management: iqamas, exit/re-entry and final exit visas. In-Advance Salary Batches.</li>
+<li>Compare: switch to the Iraq branch — none of this exists for Iraq in ZenHR.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">17</span>Balances, locations, 360</h2><p class="who">Salim, Bahgat, Abdel</p>
+<ol><li>Time → Balance Corrections: add 2 days to an employee with a reason (required); check the audit log. Adjustments: year-end carry-over.</li>
+<li>Geolocations: clock-in locations and radius per hospital (the real geofencing happens in the mobile app — scene M).</li>
+<li>Performance → 360 Feedback (beta): as Bahgat, give feedback for Abdel; as Abdel, see the anonymous summary.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">18</span>Integrations and ZenAI</h2><p class="who">Salim</p>
+<ol><li>Integrations: accounting (Odoo, SAP, NetSuite…), ZK attendance machines, SSO, API keys (shown once, then masked) and webhooks. Nothing is sent anywhere offline.</li>
+<li>ZenAI: ask "Who is on leave today?" — simulated answers from the demo data.</li></ol>
+<div class="look">Ask ZenHR: which integrations work with your accounting system and attendance machines in Iraq; where ZenAI processes your data and whether it can be switched off.</div>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene"><h2><span class="n">19</span>Everyday extras</h2><p class="who">Mohammad, Salim, Zainab</p>
+<ol><li><b>Delegation:</b> as Mohammad, open a pending request → <i>Delegate</i> to Salim; then set <i>Out of office</i> in the user menu and submit a new request as an employee.</li>
+<li><b>Search:</b> press Ctrl+K and search a person or a request serial (as an employee you only find your own).</li>
+<li><b>Earned Wage Access</b> (as Zainab, Iraq): see the available amount and fee; after Finance approves, it's deducted in payroll.</li>
+<li><b>Expenses</b> with a USD receipt line (Iraq); <b>per diem</b> on a business trip.</li>
+<li><b>Employee profile tabs:</b> Contracts (renew), Insurance, History (who changed what), Part-Time Types (75% changes the payslip).</li>
+<li><b>Settings:</b> raise Iraq social security in System Preferences → Social Insurance and see the payroll effect; then change it back.</li>
+<li>Dashboard announcements, calendar events, Help Center.</li></ol>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<section class="scene" style="border-color:#008483"><h2><span class="n">M</span>Mobile app — test LIVE with ZenHR (not in the offline demo)</h2><p class="prev" style="background:#eef6ff;border-radius:8px;padding:8px 12px;font-size:13px;margin:6px 0"><b>Tip:</b> the offline demo has a <b>mobile preview</b> — click the 📱 button (bottom-right) to show your boss the phone screens (clock-in, requests, approvals, payslips) before the live session. It is a preview of the screens, not ZenHR’s real app; still run the checks below on the real app.</p>
+<p class="who">Ask ZenHR for a live session with their app on <b>your own phones</b> (one Android, one iPhone), using a trial account — not your real data.</p>
+<ol>
+<li><b>Sign-in:</b> SSO or password + two-factor? Biometric unlock? What happens after 5 wrong passwords? Session timeout?</li>
+<li><b>Clock-in at the hospital:</b> geofence (try from inside and outside the radius), QR code clocking, Face ID / fingerprint. Does it work with weak signal or offline, and sync later?</li>
+<li><b>Fake location test:</b> ask how they detect GPS spoofing apps and clocking for someone else.</li>
+<li><b>Requests:</b> leave, loan and missing punch from the phone; manager approves from a push notification. Is the rejection reason optional there too?</li>
+<li><b>Payslip and HR letters</b> on the phone: is the PDF stored on the device? Is the screen hidden in the app switcher?</li>
+<li><b>Arabic:</b> switch the phone to Arabic; check right-to-left layout and Arabic push notifications.</li>
+<li><b>Lost phone:</b> how does HR log a user out of all devices remotely? Can IT manage it with company device management (MDM)?</li>
+<li><b>Permissions:</b> which phone permissions it asks for (location "always" or "while using", camera, contacts), and why.</li>
+<li><b>Iraq network:</b> try on an Iraqi mobile network; ask where the app's servers are and the expected speed from Iraq.</li>
+</ol>
+<div class="look">Ask for: the app's latest independent security test (mobile), data stored on the phone, and which tracking/analytics tools the app includes.</div>
+<div class="result"><span><span class="box"></span>Pass</span><span><span class="box"></span>Fail</span><span>Notes:</span><span class="line"></span></div></section>
+
+<table style="margin-top:20px">
+<tr><th>Sign-off</th><th>Name</th><th>Decision (Go / Go with conditions / No-go)</th><th>Date</th></tr>
+<tr><td>Management</td><td></td><td></td><td></td></tr>
+<tr><td>HR</td><td></td><td></td><td></td></tr>
+<tr><td>Finance</td><td></td><td></td><td></td></tr>
+<tr><td>IT / Security</td><td></td><td></td><td></td></tr>
+</table>
+<p class="sub" style="margin-top:12px">The offline demo copies ZenHR's workflows and look from the presales demo (23 Nov 2026). It isn't ZenHR software: some details are simplified or assumed (marked in the app). Confirm anything critical in a live ZenHR session or trial account before signing.</p>
+</main></body>
+</html>

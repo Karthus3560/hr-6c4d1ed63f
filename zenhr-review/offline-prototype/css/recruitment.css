@@ -1,0 +1,87 @@
+/* Recruitment, Internal Job Board, Succession Planning. Logical properties only (works in RTL). */
+.rec-links { margin-block-end: 12px; }
+.rec-links .pill { display: inline-flex; align-items: center; gap: 6px; }
+.rec-links .pill svg { inline-size: 16px; block-size: 16px; }
+.chip.rec-beta { background: #ece6fb; color: #6a4bbf; font-size: 11px; padding: 2px 8px; }
+.rec-sub { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+.rec-small { font-size: 12px; margin-block: 6px 10px; }
+.rec-pre { white-space: pre-wrap; font-size: 13px; line-height: 1.5; }
+.rec-links-inline { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }
+.rec-links-inline a { font-size: 13px; white-space: nowrap; }
+.rec-danger { color: var(--red) !important; }
+.rec-fill { min-inline-size: 120px; }
+.rec-fill small { color: var(--muted); font-size: 11px; }
+.rec-fill .progress { margin-block-start: 4px; block-size: 6px; }
+.rec-stagecounts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; }
+.rec-access { text-align: center; padding-block: 48px; color: var(--muted); }
+.rec-access h2 { color: var(--ink); font-weight: 600; margin-block: 12px 6px; }
+
+/* Pipeline board */
+.rec-board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 12px; overflow-x: auto; padding-block-end: 8px; }
+.rec-col { background: #f4f6fa; border-radius: 16px; padding: 10px; min-block-size: 220px; }
+.rec-col h4 { display: flex; align-items: center; gap: 6px; margin: 2px 2px 10px; font-size: 13px; }
+.rec-n { color: var(--muted); font-weight: 600; font-size: 12px; }
+.rec-empty { text-align: center; color: #b3bac6; padding-block: 18px; }
+.rec-card { background: #fff; border-radius: 14px; padding: 10px; margin-block-end: 8px; box-shadow: 0 1px 2px rgba(16, 24, 40, .06); border: 1px solid transparent; }
+.rec-card:hover { border-color: var(--teal-soft); }
+.rec-card-top { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.rec-card-top b { display: block; font-size: 13px; font-weight: 600; }
+.rec-card-top small { display: block; color: var(--muted); font-size: 11px; }
+.rec-meta { display: flex; align-items: center; gap: 8px; margin-block-start: 8px; font-size: 11px; color: var(--muted); }
+.rec-meta svg { vertical-align: middle; }
+.rec-src { background: var(--chip); color: var(--navy); border-radius: 8px; padding: 1px 7px; font-weight: 600; }
+.rec-stars { color: #e0a100; letter-spacing: 1px; font-size: 12px; white-space: nowrap; }
+.rec-card-btns { display: flex; align-items: center; gap: 4px; margin-block-start: 8px; border-block-start: 1px dashed #e6eaf0; padding-block-start: 6px; }
+.rec-card-btns .grow { flex: 1; }
+.rec-card-btns .btn.text { block-size: 28px; padding: 0 6px; font-size: 12px; }
+.rec-mini { inline-size: 28px; block-size: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 15px; line-height: 1; color: var(--teal-dark); display: inline-grid; place-items: center; }
+.rec-mini:hover:not(:disabled) { background: var(--teal-soft); }
+.rec-mini:disabled { opacity: .35; cursor: not-allowed; }
+.rec-mini.rec-no { color: var(--red); font-size: 12px; }
+[dir=rtl] .rec-flip { transform: scaleX(-1); }
+
+/* Applicant drawer */
+.rec-iv { margin-block-end: 8px; }
+.rec-iv-head { display: flex; align-items: center; gap: 8px; }
+.rec-iv-head .grow { flex: 1; }
+.rec-iv-head .btn.text { block-size: 30px; padding: 0 4px; font-size: 13px; }
+.rec-fb { display: flex; gap: 8px; margin-block-start: 8px; font-size: 13px; }
+.rec-fb b { font-weight: 600; }
+
+/* Forms */
+.rec-scroll { max-block-size: 62vh; overflow: auto; padding-inline-end: 4px; }
+.rec-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; max-block-size: 160px; overflow: auto; background: #f9fbfe; border: 1px solid #dde3ee; border-radius: 12px; padding: 8px 10px; }
+.form label.rec-check, label.rec-check { display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; margin: 0; cursor: pointer; }
+.form .rec-check input, .rec-check input { inline-size: auto; block-size: auto; margin: 0; }
+.rec-check small { font-size: 11px; }
+.form .rec-checks.invalid { border-color: #e5484d; }
+
+/* Internal Job Board */
+.rec-jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.rec-job { display: flex; flex-direction: column; gap: 6px; }
+.rec-job-head { display: flex; gap: 10px; align-items: center; }
+.rec-job-head svg { color: var(--teal); flex: 0 0 auto; }
+.rec-job-head b { display: block; font-weight: 600; }
+.rec-job-head small { color: var(--muted); font-size: 12px; }
+.rec-job p { margin: 4px 0; color: var(--ink-2); }
+.rec-job-foot { display: flex; align-items: center; gap: 8px; margin-block-start: auto; font-size: 13px; }
+.rec-job-foot .grow { flex: 1; }
+
+/* Succession */
+.rec-succ { display: flex; flex-wrap: wrap; gap: 6px; }
+.rec-succ-item { display: inline-flex; align-items: center; gap: 6px; background: #f4f6fa; border-radius: 20px; padding-block: 3px; padding-inline: 4px 6px; font-size: 12px; }
+.rec-succ-item .rec-mini { inline-size: 22px; block-size: 22px; font-size: 10px; }
+.rec-nine-wrap { display: flex; align-items: stretch; gap: 6px; margin-block-start: 10px; }
+.rec-ylabel { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.rec-nine { flex: 1; display: grid; grid-template-columns: 70px repeat(3, 1fr); gap: 6px; }
+.rec-axis-y, .rec-axis-x { display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.rec-xlabel { text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); margin-block: 4px 8px; padding-inline-start: 76px; }
+.rec-box { min-block-size: 96px; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 4px; background: #f4f6fa; }
+.rec-box > small { font-weight: 700; font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; margin-block-end: 2px; }
+.rec-person { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; background: rgba(255, 255, 255, .85); border-radius: 16px; padding-block: 2px; padding-inline: 2px 8px; }
+.rec-b22, .rec-b21, .rec-b12 { background: var(--green-bg); }
+.rec-b20, .rec-b11, .rec-b02 { background: #e3efff; }
+.rec-b10, .rec-b01 { background: var(--amber-bg); }
+.rec-b00 { background: var(--red-bg); }
+.rec-pot { block-size: 32px; border-radius: 10px; border: 1px solid #dde3ee; background: #f9fbfe; padding-inline: 8px; font-size: 13px; }
+@media (max-width: 760px) { .rec-nine { grid-template-columns: 44px repeat(3, 1fr); } .rec-xlabel { padding-inline-start: 50px; } }

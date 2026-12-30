@@ -1,0 +1,119 @@
+/* people module styles (Employees, profile, onboarding portal, termination, workflow templates).
+   Logical properties only, so RTL (Arabic) works without overrides. */
+.ppl-intro { color: var(--muted); font-size: 13px; margin: -4px 0 12px; }
+.ppl-block { display: block; }
+.ppl-danger { color: #c0392b; }
+.ppl-toolbar { flex-wrap: wrap; }
+.ppl-toolbar input[type=search] { border: 1px solid var(--line); background: #f9fbfe; }
+.ppl-toolbar .searchwrap svg { left: auto; inset-inline-start: 12px; }
+.ppl-toolbar input[type=search] { padding-inline: 34px 14px; }
+.ppl-back { margin: -4px 0 10px; font-size: 13px; }
+
+/* profile header */
+.ppl-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+.ppl-head + .classic, .ppl-head + .banner { margin-top: 0; }
+.avatar.ppl-big { width: 72px; height: 72px; font-size: 24px; }
+.ppl-id h2 { margin: 0; font-size: 21px; font-weight: 600; }
+.ppl-id h2 small { color: var(--muted); font-weight: 500; font-size: 14px; margin-inline-start: 6px; }
+.ppl-ar { color: var(--muted); font-size: 14px; text-align: start; }
+.ppl-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.ppl-side { margin-inline-start: auto; display: flex; align-items: center; gap: 12px; }
+.ppl-side .menu { width: 210px; }
+.menu button:disabled { opacity: .45; cursor: not-allowed; }
+.menu span[title] { display: block; }
+.ppl-salary { cursor: pointer; }
+.ppl-blur dd { filter: blur(7px); user-select: none; }
+.ppl-locked { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.ppl-locked svg { width: 16px; height: 16px; flex: 0 0 16px; }
+.ppl-iban { cursor: pointer; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+.ppl-access { text-align: center; padding: 50px 20px; }
+.ppl-access svg { color: var(--muted); }
+.ppl-access h2 { margin: 10px 0 6px; font-size: 19px; font-weight: 600; }
+.ppl-access p { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+
+/* progress + checklists */
+.ppl-pct { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.ppl-pct .progress { flex: 1; max-width: 120px; }
+.ppl-pct b { font-size: 12px; }
+.ppl-num { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-dark); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.ppl-titem .grow, .ppl-tcard .grow { flex: 1; min-width: 0; }
+.ppl-titem small, .ppl-tcard small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.ppl-sm { height: 32px; padding: 4px 12px; font-size: 13px; white-space: nowrap; }
+.ppl-warnitem svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--amber); }
+.ppl-warnitem { font-size: 13px; }
+.ppl-clear { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.ppl-dlbox { display: flex; align-items: center; gap: 12px; }
+.ppl-dlbox small { display: block; color: var(--muted); font-size: 12px; }
+.ppl-check { display: flex !important; align-items: center; gap: 8px; font-weight: 500 !important; font-size: 14px; margin-bottom: 12px !important; cursor: pointer; }
+.form .ppl-check input[type=checkbox], .form .ppl-check input[type=radio] { width: 16px; height: 16px; flex: 0 0 16px; accent-color: var(--teal); }
+.form .ppl-check .ppl-days { width: 80px; height: 34px; }
+
+/* onboarding portal */
+.ppl-portal { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+.ppl-hero h2 { font-size: 24px; font-weight: 600; margin: 0 0 6px; }
+.ppl-hero p { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+.ppl-hero-top { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.ppl-count { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; background: var(--teal-soft); color: var(--teal-dark); border-radius: 18px; padding: 10px 14px; font-size: 13px; }
+.ppl-count b { font-size: 20px; }
+.ppl-count small { grid-column: 2; color: var(--muted); }
+.ppl-prog { display: flex; align-items: center; gap: 10px; }
+.ppl-prog .progress { flex: 1; height: 10px; }
+.ppl-tcard { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 20px; padding: 14px 16px; margin-bottom: 10px; }
+.ppl-tcard.done .ppl-num { background: var(--green-bg); color: var(--green); }
+.ppl-help { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.ppl-help small { display: block; color: var(--muted); }
+
+/* forms: hire wizard, settlement, template tasks */
+.ppl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.ppl-foot { display: flex; gap: 10px; align-items: center; border-top: 1px solid #f0f2f5; padding-top: 14px; margin-top: 6px; }
+.ppl-foot .grow { flex: 1; }
+.ppl-preview ol { margin: 8px 0 0; padding-inline-start: 20px; font-size: 13px; line-height: 1.8; }
+.ppl-settle td, .ppl-settle th { text-align: start; vertical-align: middle; font-size: 13px; }
+.form .ppl-settle input { width: 140px; height: 34px; text-align: end; }
+.ppl-total td { font-size: 14px; border-top: 2px solid #e2e5e8; }
+.ppl-trow { background: #f7f9fc; border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+.ppl-trow-top { display: flex; align-items: center; gap: 8px; }
+.form .ppl-trow-top select { flex: 0 0 180px; width: 180px; }
+.ppl-trow-top input { flex: 1; }
+.ppl-trow-bot { display: grid; grid-template-columns: 1.4fr .8fr 1fr; gap: 8px; margin-top: 8px; }
+.form .ppl-trow-bot label { font-size: 12px; font-weight: 500; color: var(--muted); margin: 0; }
+.ppl-trow-bot input, .ppl-trow-bot select { margin-top: 3px; }
+.ppl-trow .err { color: #c0392b; font-size: 12px; margin-top: 4px; }
+.ppl-types { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; margin-bottom: 12px; }
+.ppl-types .fchip { cursor: default; }
+
+/* automations upsell */
+.ppl-auto { margin-top: 16px; }
+.ppl-auto-head { display: flex; align-items: center; gap: 10px; }
+.ppl-auto-head h3 { margin: 0; font-size: 16px; font-weight: 600; flex: 1; }
+.ppl-auto p { font-size: 13px; margin: 8px 0; }
+
+@media (max-width: 1000px) { .ppl-portal, .ppl-grid { grid-template-columns: 1fr; } .ppl-trow-bot { grid-template-columns: 1fr; } }
+.emp > div > a { display: block; font-size: 13px; }
+
+/* profile tabs: Competencies, Insurance, Schedules, History ... */
+.ppl-profile .ctabs { flex-wrap: wrap; gap: 2px 20px; }
+.ppl-profile .ctabs a { white-space: nowrap; }
+.ppl-profile .classic-head + .ppl-intro { margin-top: 0; }
+.ppl-st { display: flex; align-items: center; gap: 12px; }
+.ppl-st .grow { flex: 1; }
+.ppl-st a { font-size: 13px; font-weight: 500; }
+.ppl-mt0 { margin-block-start: 0; }
+.ppl-ro { display: inline-flex; align-items: center; gap: 4px; }
+.ppl-ro svg { flex: 0 0 12px; }
+.ppl-dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+.ppl-dots i { width: 10px; height: 10px; border-radius: 50%; background: #e2e6ec; }
+.ppl-dots i.on { background: var(--teal); }
+.ppl-cls { display: inline-grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 8px; background: var(--teal-soft); color: var(--teal-dark); font-weight: 700; }
+.ppl-succ { display: flex; align-items: center; gap: 8px; margin-block: 2px; }
+.ppl-kpi-date { font-size: 16px !important; }
+.ppl-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.ppl-day { background: #f7f9fc; border-radius: 14px; padding: 10px; min-block-size: 96px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+.ppl-day.work { background: var(--teal-soft); }
+.ppl-day.today { outline: 2px solid var(--teal); outline-offset: -2px; }
+.ppl-day small { color: var(--muted); font-size: 11.5px; }
+.ppl-dh { display: flex; justify-content: space-between; font-weight: 600; font-size: 12px; }
+.ppl-dh span { color: var(--muted); font-weight: 500; }
+.ppl-day .chip { align-self: flex-start; }
+@media (max-width: 900px) { .ppl-week { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ppl-note { margin-block: -6px 12px; }

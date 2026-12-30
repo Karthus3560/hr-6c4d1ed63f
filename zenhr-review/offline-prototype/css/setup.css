@@ -1,0 +1,72 @@
+/* setup module styles (settings sections + help center). Logical properties so RTL works. */
+.su-pills { margin-block: 4px 14px; flex-wrap: wrap; }
+.su-pills .pill { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.su-flag { inline-size: 20px; block-size: 13px; vertical-align: middle; }
+.su-links { display: inline-flex; flex-wrap: wrap; gap: 10px; }
+.su-links a { cursor: pointer; white-space: nowrap; }
+.su-sub { display: block; font-size: 11px; margin-block-start: 2px; }
+.su-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.su-row .grow, .su-dept-head .grow, .su-secs .grow, .su-logo-row .grow { flex: 1; }
+.su-card { background: #f7f9fc; border-radius: 16px; padding: 16px; margin-block-end: 8px; }
+.su-mini { margin-block: 4px 12px; }
+.su-iqnote { margin-block: -6px 12px; }
+.su-kpis { margin-block-end: 12px; }
+
+/* company logo preview */
+.su-logo-row { display: flex; gap: 16px; align-items: flex-start; }
+.su-logo { inline-size: 64px; block-size: 64px; flex: 0 0 64px; border-radius: 50%; background: var(--teal, #008483); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 20px; letter-spacing: .04em; }
+
+/* department tree */
+.su-tree { display: grid; gap: 10px; }
+.su-dept { border: 1px solid var(--line, #e3e8f0); border-radius: 14px; overflow: hidden; }
+.su-dept-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: #f4f7fb; }
+.su-dept-head small, .su-secs small { font-size: 11px; }
+.su-secs { list-style: none; margin: 0; padding: 4px 14px 8px; }
+.su-secs li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 0 6px 0; padding-inline-start: 14px; border-block-end: 1px dashed #e3e8f0; font-size: 13px; }
+.su-secs li:last-child { border-block-end: 0; }
+.su-head { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+[dir=rtl] .su-secs li > span:first-child { unicode-bidi: plaintext; }
+
+/* statutory bracket editor */
+.su-br-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: start; }
+.su-br-row .field { margin-block-end: 6px; }
+.su-br-head { margin-block-end: 4px !important; }
+.su-brackets { margin-block-end: 4px; }
+
+/* shifts + roster */
+.su-days { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.su-roster .dt td { padding-block: 6px; }
+.su-rsel { font-size: 12px; padding: 4px 6px; border-radius: 8px; border: 1px solid #d5dce8; background: #eef8f7; max-inline-size: 150px; }
+.su-rsel.off { background: #f3f4f6; color: #6b7280; }
+.su-check-pad { padding-block-start: 26px; }
+
+/* evaluation scale */
+.su-scale { display: grid; gap: 4px; }
+.su-scale-row { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center; }
+.su-scale-row .field { margin-block-end: 4px; }
+.su-scale-row .field label { display: none; }
+.su-score { inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--ink-2, #2a303b); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.su-iban { font-size: 12px; letter-spacing: .03em; }
+
+/* help center */
+.su-help h3 { display: flex; align-items: center; gap: 8px; }
+.su-search { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 24px; padding: 8px 14px; margin-block: 10px; border: 1px solid #dfe5ee; }
+.su-search input { border: 0; outline: 0; flex: 1; font: inherit; background: transparent; }
+.su-help-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-block-start: 16px; }
+.su-side { display: grid; gap: 16px; }
+.su-side .classic, .su-help-grid > .classic { margin: 0; }
+.su-faq { display: grid; gap: 8px; padding-block-end: 8px; }
+.su-art { border: 1px solid #e3e8f0; border-radius: 12px; padding: 10px 14px; background: #fff; }
+.su-art summary { cursor: pointer; font-weight: 600; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.su-art ol { margin: 10px 0 2px; padding-inline-start: 20px; color: #3b4352; font-size: 13px; line-height: 1.6; }
+.su-courses { display: grid; gap: 10px; }
+.su-course { padding: 14px; }
+.su-course .progress { margin-block: 8px 10px; }
+.su-qs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.su-qs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 10px; background: #f7f9fc; border-radius: 10px; font-size: 13px; }
+.su-qs li small { grid-column: 1; }
+.su-qs li a { grid-column: 2; grid-row: 1 / span 2; align-self: center; cursor: pointer; }
+@media (max-width: 1000px) { .su-help-grid { grid-template-columns: 1fr; } }
+.su-help .pill { cursor: pointer; }
+.su-roster .emp { min-inline-size: 170px; }
+.su-roster .su-rsel { inline-size: 100%; min-inline-size: 96px; max-inline-size: 140px; }

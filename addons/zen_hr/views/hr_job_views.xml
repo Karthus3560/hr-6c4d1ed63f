@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_job_form_zen" model="ir.ui.view">
+        <field name="name">hr.job.form.zen</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="zen_status" widget="statusbar" options="{'clickable': '1'}"/>
+            </xpath>
+            <group name="job_posting" position="inside">
+                <field name="zen_currency_id" invisible="1"/>
+                <label for="zen_salary_min" string="Salary Range"/>
+                <div class="o_row">
+                    <field name="zen_salary_min"/> <span>to</span> <field name="zen_salary_max"/>
+                </div>
+                <field name="zen_internal_board" widget="boolean_toggle"/>
+            </group>
+        </field>
+    </record>
+
+    <!-- Internal job board: what every employee sees. Kept to fields any employee may read. -->
+    <record id="hr_job_board_list" model="ir.ui.view">
+        <field name="name">hr.job.board.list</field>
+        <field name="model">hr.job</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <button name="action_zen_apply_internal" type="object" string="Apply" class="btn-primary"
+                        confirm="Apply to this position with your employee profile?"/>
+            </list>
+        </field>
+    </record>
+    <record id="hr_job_board_form" model="ir.ui.view">
+        <field name="name">hr.job.board.form</field>
+        <field name="model">hr.job</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_zen_apply_internal" type="object" string="Apply" class="btn-primary"
+                            confirm="Apply to this position with your employee profile?"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <field name="department_id"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_zen_job_board" model="ir.actions.act_window">
+        <field name="name">Internal Job Board</field>
+        <field name="res_model">hr.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('zen_status', '=', 'open'), ('zen_internal_board', '=', True)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('hr_job_board_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('hr_job_board_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No open positions on the job board</p>
+        </field>
+    </record>
+</odoo>
